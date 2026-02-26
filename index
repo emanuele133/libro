@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cartolina - Dove vuoi andare?</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
+      margin: 0;
+      padding: 20px 10px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #1e293b;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      margin: 50px 20px 30px;
+      text-align: center;
+      color: #1e40af;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    select, button {
+      padding: 14px 28px;
+      font-size: 1.15rem;
+      margin: 12px;
+      border-radius: 12px;
+      border: 2px solid #3b82f6;
+      background: white;
+      transition: all 0.25s;
+    }
+
+    button {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    button:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(59,130,246,0.3);
+    }
+
+    .step {
+      text-align: center;
+      margin: 20px auto;
+      max-width: 500px;
+    }
+
+    .container {
+      perspective: 1400px;
+      width: 100%;
+      max-width: 620px;
+      margin: 40px auto;
+      min-height: 420px;
+    }
+
+    .postcard {
+      width: 100%;
+      height: 420px;
+      position: relative;
+      transition: transform 1.4s ease;
+      transform-style: preserve-3d;
+      cursor: pointer;
+      border-radius: 16px;
+    }
+
+    .postcard.open {
+      transform: rotateY(180deg);
+    }
+
+    .side {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.22);
+      overflow: hidden;
+    }
+
+    .front {
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+    }
+
+    .seal {
+      width: 160px;
+      height: 160px;
+      background: radial-gradient(circle at 35% 35%, #ef4444, #b91c1c 70%);
+      border-radius: 50%;
+      border: 10px solid #fbbf24;
+      box-shadow: 
+        0 8px 25px rgba(0,0,0,0.35),
+        inset 0 4px 12px rgba(255,255,255,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.6rem;
+      font-weight: bold;
+      text-shadow: 2px 2px 6px #00000080;
+      transition: all 0.4s;
+      cursor: pointer;
+    }
+
+    .seal:hover {
+      transform: scale(1.12) rotate(10deg);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.4);
+    }
+
+    .back {
+      background: #fefce8;
+      transform: rotateY(180deg);
+      padding: 35px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(to bottom right, #fefce8, #fef08a20);
+    }
+
+    .back-content {
+      text-align: center;
+      width: 100%;
+    }
+
+    .back h2 {
+      margin: 0 0 20px 0;
+      color: #1e40af;
+      font-size: 2.1rem;
+    }
+
+    .back img {
+      max-width: 92%;
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+      margin-bottom: 24px;
+    }
+
+    .link-btn {
+      display: inline-block;
+      padding: 16px 40px;
+      background: #ea580c;
+      color: white;
+      text-decoration: none;
+      border-radius: 999px;
+      font-size: 1.25rem;
+      font-weight: 600;
+      transition: all 0.3s;
+      box-shadow: 0 4px 14px rgba(234,88,12,0.35);
+    }
+
+    .link-btn:hover {
+      background: #c2410c;
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(234,88,12,0.45);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 2rem; margin: 40px 15px 25px; }
+      .postcard { height: 380px; }
+      .seal { width: 130px; height: 130px; font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<h1>Scegli il tuo prossimo viaggio!</h1>
+
+<div id="step1" class="step">
+  <select id="city">
+    <option value="">→ Seleziona un capoluogo ←</option>
+    <option value="roma">Roma</option>
+    <option value="milano">Milano</option>
+    <option value="napoli">Napoli</option>
+    <option value="firenze">Firenze</option>
+    <option value="torino">Torino</option>
+    <option value="venezia">Venezia</option>
+    <option value="bologna">Bologna</option>
+    <option value="palermo">Palermo</option>
+    <option value="genova">Genova</option>
+    <option value="bari">Bari</option>
+    <!-- Aggiungi qui le altre città che ti servono -->
+  </select>
+  <br>
+  <button onclick="iniziaViaggio()">Apri la cartolina</button>
+</div>
+
+<div id="cartolina-container" class="container hidden">
+  <div class="postcard" id="cartolina" onclick="apriCartolina(event)">
+    <div class="side front">
+      <div class="seal" id="sigillo">SIGILLO</div>
+      <p style="margin-top:40px; color:#64748b; font-size:1.1rem;">
+        Clicca sul sigillo per scoprire la sorpresa
+      </p>
+    </div>
+
+    <div class="side back">
+      <div class="back-content">
+        <h2 id="titoloCitta">Benvenuto a ...</h2>
+        
+        <img id="immagineCartolina" src="" alt="Cartolina">
+
+        <a id="linkCanva" href="#" target="_blank" class="link-btn">
+          Vai alla cartolina completa →
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const destinazioni = {
+  roma:     { url: "https://canva.com/...........", img: "https://placehold.co/560x340?text=Roma" },
+  milano:   { url: "https://canva.com/...........", img: "https://placehold.co/560x340?text=Milano" },
+  napoli:   { url: "https://canva.com/...........", img: "https://placehold.co/560x340?text=Napoli" },
+  firenze:  { url: "https://canva.com/...........", img: "https://placehold.co/560x340?text=Firenze" },
+  torino:   { url: "https://canva.com/...........", img: "https://placehold.co/560x340?text=Torino" },
+  venezia:  { url: "https://canva.com/...........", img: "https://placehold.co/560x340?text=Venezia" },
+  bologna:  { url: "https://canva.com/...........", img: "https://placehold.co/560x340?text=Bologna" },
+  palermo:  { url: "https://canva.com/...........", img: "https://placehold.co/560x340?text=Palermo" },
+  genova:   { url: "https://canva.com/...........", img: "https://placehold.co/560x340?text=Genova" },
+  bari:     { url: "https://canva.com/...........", img: "https://placehold.co/560x340?text=Bari" },
+  // ↑↑↑ qui metti i veri link Canva e (se vuoi) le immagini vere
+};
+
+function iniziaViaggio() {
+  const select = document.getElementById("city");
+  const citta = select.value;
+
+  if (!citta) {
+    alert("Scegli prima una città 😊");
+    return;
+  }
+
+  document.getElementById("step1").classList.add("hidden");
+  document.getElementById("cartolina-container").classList.remove("hidden");
+
+  const info = destinazioni[citta] || { url: "#", img: "https://placehold.co/560x340?text=?" };
+
+  document.getElementById("titoloCitta").textContent = `Benvenuto a ${citta.charAt(0).toUpperCase() + citta.slice(1)}!`;
+  document.getElementById("immagineCartolina").src = info.img;
+  document.getElementById("linkCanva").href = info.url;
+}
+
+function apriCartolina(e) {
+  // Evitiamo che il clic sul link Canva chiuda/riapra la cartolina
+  if (e.target.tagName === "A") return;
+
+  const cartolina = document.getElementById("cartolina");
+  cartolina.classList.toggle("open");
+
+  // Opzionale: disattiva il sigillo dopo la prima apertura
+  // document.getElementById("sigillo").style.pointerEvents = "none";
+}
+</script>
+
+</body>
+</html>
